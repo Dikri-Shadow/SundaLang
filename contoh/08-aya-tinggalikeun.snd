@@ -1,0 +1,16 @@
+# 08 — aya jeung tempo
+# Jalankeun: sunda 08-aya-tinggalikeun.snd
+
+aya cireng = 2
+aya cilok = 1
+aya baso = 3
+
+tempo cireng + baso
+tempo cireng + cilok
+tempo "cireng + baso ="
+tempo cireng + baso
+
+# Tanpa nilai, jadi euweuh:
+aya kosongna
+tempo kosongna
+tempo euweuh

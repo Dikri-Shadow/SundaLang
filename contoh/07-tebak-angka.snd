@@ -1,0 +1,17 @@
+# 07 — Kaulinan tebak angka
+# Jalankeun: sunda 07-tebak-angka.snd
+
+aya rahasia = acak(1, 10)
+tempo "Tebak angka 1 nepi 10, euy!"
+
+aya tebakan = 0
+salila tebakan != rahasia mimiti
+  tebakan = wilangan(nanya("Tebakan maneh: "))
+  mun tebakan < rahasia mimiti
+    tempo "Leutik teuing, euy, naikkeun!"
+  lain mun tebakan > rahasia mimiti
+    tempo "Gede teuing, euy, turunkeun!"
+  lain mimiti
+    tempo "Bener, euy! Maneh meunang!"
+  beres
+beres

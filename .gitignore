@@ -1,0 +1,4 @@
+node_modules/
+arsip-python/
+.DS_Store
+*.log

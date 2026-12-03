@@ -1,0 +1,16 @@
+# 06 — Kalkulator interaktif
+# Jalankeun: sunda 06-kalkulator.snd
+# Terus asupkeun dua angka, euy.
+
+tempo "=== Kalkulator Sunda, euy ==="
+aya a = wilangan(nanya("Asupkeun angka kahiji, atuh: "))
+aya b = wilangan(nanya("Asupkeun angka kadua, atuh: "))
+
+tempo "Tambah: " + tulisan(a + b)
+tempo "Kurang: " + tulisan(a - b)
+tempo "Kali: " + tulisan(a * b)
+mun b != 0 mimiti
+  tempo "Bagi: " + tulisan(a / b)
+lain mimiti
+  tempo "Teu bisa dibagi ku nol, euy!"
+beres

@@ -1,0 +1,17 @@
+# 03 — Mun / lain mun / lain
+# Jalankeun: sunda 03-lamun.snd
+
+aya nilai = 85
+
+mun nilai >= 90 mimiti
+  tempo "Alus pisan, euy! A"
+lain mun nilai >= 75 mimiti
+  tempo "Alus, euy! B"
+lain mun nilai >= 60 mimiti
+  tempo "Cukup, euy! C"
+lain mimiti
+  tempo "Kudu diajar deui, atuh"
+beres
+
+# Isi string teu kaganti ku kecap konci di jerona:
+tempo "mun lain lainna — ieu tetep tulisan, lain kode"

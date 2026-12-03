@@ -1,0 +1,21 @@
+# 02 — Variabel jeung operasi
+# Jalankeun: sunda 02-variabel.snd
+
+aya ngaran = "Dikri"
+aya umur = 21
+aya harga = 14900
+aya jumlah = 3
+aya urang = "urang Sukabumi"
+aya maneh = "maneh"
+
+tempo ngaran
+tempo urang
+tempo maneh
+tempo umur + 1
+tempo harga * jumlah
+tempo "Total: " + tulisan(harga * jumlah)
+tempo 10 / 4
+tempo 10 % 3
+tempo bener jeung salah
+tempo bener atawa salah
+tempo teu salah

@@ -1,0 +1,18 @@
+# 05 — Jieun (fungsi) jeung balik
+# Jalankeun: sunda 05-gawe.snd
+
+jieun salam(ngaran) mimiti
+  balik "Wilujeng sumping, " + ngaran + ", euy!"
+beres
+
+jieun tambah(a, b) mimiti
+  balik a + b
+beres
+
+jieun luas_persegi(sisi) mimiti
+  balik sisi * sisi
+beres
+
+tempo salam("Dikri")
+tempo tambah(7, 8)
+tempo luas_persegi(5)

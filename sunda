@@ -1,0 +1,7 @@
+#!/bin/bash
+# sunda — jalankeun file .snd (atawa .sunda)
+# Paké: sunda bahasa.snd
+#       sunda conto.snd
+#       sunda            (REPL, prompt "euy> ")
+DIR="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
+exec node "$DIR/sunda.js" "$@"

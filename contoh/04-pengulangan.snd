@@ -1,0 +1,26 @@
+# 04 — Pengulangan: salila jeung keur
+# Jalankeun: sunda 04-pengulangan.snd
+
+tempo "Salila:"
+aya itung = 1
+salila itung <= 5 mimiti
+  tempo itung
+  itung = itung + 1
+beres
+
+tempo "Keur dina daptar:"
+aya buah = ["cau", "manggu", "rambutan"]
+keur b dina buah mimiti
+  tempo b
+beres
+
+tempo "Keur angka 1 nepi 3:"
+keur i dina [1, 2, 3] mimiti
+  mun i == 2 mimiti
+    lanjut
+  beres
+  tempo i
+beres
+
+tempo "Panjang daptar buah:"
+tempo panjang(buah)
