@@ -98,5 +98,16 @@ beres
 - `install.sh` — pasang `sunda` ka `/usr/local/bin`
 - `bahasa.snd` — conto utama
 - `contoh/` — 8 conto `.snd`, kabéh dina loma Sukabumi, kabéh diuji jalan
+- `tes/` — tes otomatis interpreter
+
+## Tes
+
+```bash
+node --test tes/sunda.test.js
+```
+
+Tesna mariksa conto non-interaktif, kalkulator ti stdin, jeung paripolah
+`nanya` waktu input béak (EOF): program eureun kalawan pesen kasalahan,
+lain muter salamina.
 
 Lisensi: MIT — tempo `LICENSE`.

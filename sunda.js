@@ -337,18 +337,23 @@ class Lingkungan {
   }
 }
 
+// Baca hiji baris ti stdin. Balik null lamun input geus beres (EOF)
+// saméméh aya karakter naon waé — béda jeung baris kosong (""), sangkan
+// program interaktif teu muter salamina waktu stdin ditutup / pipana béak.
 function bacaBaris() {
   let s = "";
+  let ayaKarakter = false;
   const buf = Buffer.alloc(1);
   for (;;) {
     let n = 0;
     try { n = fs.readSync(0, buf, 0, 1, null); } catch { break; }
     if (n === 0) break;
     const ch = buf.toString("utf8");
-    if (ch === "\n") break;
+    if (ch === "\n") return s;
+    ayaKarakter = true;
     if (ch !== "\r") s += ch;
   }
-  return s;
+  return ayaKarakter ? s : null;
 }
 
 function format(nilai) {
@@ -366,7 +371,12 @@ function lingkunganGlobal() {
   g.hartikeun("tempo", tulis);
   g.hartikeun("tinggalikeun", tulis);
   g.hartikeun("tulis", tulis);
-  const nanya = (prompt) => { process.stdout.write(format(prompt ?? "")); return bacaBaris(); };
+  const nanya = (prompt) => {
+    process.stdout.write(format(prompt ?? ""));
+    const jawaban = bacaBaris();
+    if (jawaban === null) throw new Error("Kasalahan: input geus beres (EOF), teu aya jawaban deui");
+    return jawaban;
+  };
   g.hartikeun("nanya", nanya);
   g.hartikeun("tanya", nanya);
   g.hartikeun("panjang", (x) => (typeof x === "string" || Array.isArray(x) ? x.length : (() => { throw new Error("panjang ukur keur tulisan atawa daptar"); })()));
