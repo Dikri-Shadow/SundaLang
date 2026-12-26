@@ -1,12 +1,14 @@
-# SundaLang — Loma Sukabumi, murni, lain Python
+<p align="center"><img src="assets/logo.svg" width="96" alt="Logo SundaLang"></p>
 
-[![SundaLang](https://img.shields.io/badge/bahasa-Sunda%20loma%20Sukabumi-green)](https://github.com/Dikri-Shadow/SundaLang)
+# SundaLang: Loma Sukabumi, murni, lain Python
+
+[![SundaLang](https://img.shields.io/badge/bahasa-Sunda%20loma%20Sukabumi-green)](https://github.com/yiaw/SundaLang)
 
 Interpreter asli Basa Sunda, ditulis dina JavaScript (Node.js).
 Teu aya Python, teu aya transpiler. Cara gawéna: Lexer → Parser (AST) → Interpreter.
 
 ```bash
-git clone https://github.com/Dikri-Shadow/SundaLang.git
+git clone https://github.com/yiaw/SundaLang.git
 cd SundaLang
 ./install.sh
 sunda bahasa.snd
@@ -110,4 +112,10 @@ Tesna mariksa conto non-interaktif, kalkulator ti stdin, jeung paripolah
 `nanya` waktu input béak (EOF): program eureun kalawan pesen kasalahan,
 lain muter salamina.
 
-Lisensi: MIT — tempo `LICENSE`.
+## Batasan
+
+- Interpreter leutik keur diajar jeung nyoba basa, lain keur aplikasi produksi.
+- Fiturna ngawengku variabel, `mun`, `salila`, `keur`, fungsi `jieun`/`balik`, daptar, jeung fungsi bawaan `nanya`, `panjang`, `tulisan`, `wilangan`, `desimal`, `daptar`, `acak`. Teu aya modul, file, atawa jaringan ti jero program `.snd`.
+- Butuh Node.js keur ngajalankeunana.
+
+Lisensi: MIT, tempo `LICENSE`.
