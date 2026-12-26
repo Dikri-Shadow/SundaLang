@@ -45,7 +45,7 @@ document.getElementById('contoh').addEventListener('change', e => {
 let jalankeun = null;
 async function muat() {
   if (jalankeun) return jalankeun;
-  const src = await (await fetch('../sunda.js')).text();
+  const src = (await (await fetch('../sunda.js')).text()).replace(/^#!.*\n/, '');
   const module = { exports: {} };
   const require = () => ({ readSync: () => 0, existsSync: () => false, readFileSync: () => '' });
   const process = { argv: [], stdout: { write: () => {} }, exit: () => {} };
