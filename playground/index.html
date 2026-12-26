@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SundaLang Playground</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;background:#101418;color:#e8ecef}
+main{max-width:860px;margin:0 auto;padding:24px 16px}
+textarea{width:100%;min-height:220px;background:#171d24;color:#e8ecef;border:1px solid #2c3642;border-radius:10px;padding:12px;font:14px ui-monospace,monospace;box-sizing:border-box}
+button{background:#2e7d4f;color:#fff;border:0;border-radius:8px;padding:10px 22px;font-size:15px;cursor:pointer;margin:12px 8px 12px 0}
+select{background:#171d24;color:#e8ecef;border:1px solid #2c3642;border-radius:8px;padding:9px}
+pre{background:#0b0f13;border:1px solid #2c3642;border-radius:10px;padding:12px;min-height:90px;white-space:pre-wrap}
+small{color:#9fb0bf}
+</style>
+</head>
+<body>
+<main>
+<h1>SundaLang Playground</h1>
+<p>Write Sundanese (loma, Sukabumi) code and run it in your browser. The real interpreter from this repository runs locally in the page; nothing is sent anywhere. Interactive input (<code>nanya</code>) is not supported in the playground yet.</p>
+<select id="contoh" aria-label="Example">
+<option value="">Choose an example…</option>
+<option value="halo">Hello</option>
+<option value="loop">Loop</option>
+<option value="fungsi">Function</option>
+</select>
+<textarea id="kode" spellcheck="false">tempo "Wilujeng sumping di SundaLang, euy!"
+aya cireng = 2
+aya baso = 3
+tempo cireng + baso</textarea>
+<br>
+<button id="jalan">Run</button>
+<pre id="hasil" aria-live="polite"></pre>
+<small>Source: <a href="https://github.com/yiaw/SundaLang" style="color:#7fc8a9">github.com/yiaw/SundaLang</a></small>
+</main>
+<script>
+const contoh = {
+  halo: 'tempo "Wilujeng sumping di SundaLang, euy!"\ntempo "Kumaha kabarna, maneh?"',
+  loop: 'aya itung = 1\nsalila itung <= 5 mimiti\n  tempo itung\n  itung = itung + 1\nberes',
+  fungsi: 'jieun tambah(a, b) mimiti\n  balik a + b\nberes\ntempo tambah(2, 3)'
+};
+document.getElementById('contoh').addEventListener('change', e => {
+  if (contoh[e.target.value]) document.getElementById('kode').value = contoh[e.target.value];
+});
+let jalankeun = null;
+async function muat() {
+  if (jalankeun) return jalankeun;
+  const src = await (await fetch('../sunda.js')).text();
+  const module = { exports: {} };
+  const require = () => ({ readSync: () => 0, existsSync: () => false, readFileSync: () => '' });
+  const process = { argv: [], stdout: { write: () => {} }, exit: () => {} };
+  new Function('module', 'exports', 'require', 'process', src)(module, module.exports, require, process);
+  jalankeun = module.exports.jalankeun;
+  return jalankeun;
+}
+document.getElementById('jalan').addEventListener('click', async () => {
+  const hasil = document.getElementById('hasil');
+  const baris = [];
+  const asli = console.log;
+  console.log = (...a) => baris.push(a.join(' '));
+  try {
+    const jalan = await muat();
+    jalan(document.getElementById('kode').value);
+    hasil.textContent = baris.join('\n') || '(no output)';
+  } catch (e) {
+    hasil.textContent = baris.concat(String(e.message || e)).join('\n');
+  } finally { console.log = asli; }
+});
+</script>
+</body>
+</html>
