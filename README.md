@@ -1,46 +1,45 @@
-<p align="center"><img src="assets/logo.svg" width="96" alt="Logo SundaLang"></p>
+<p align="center"><img src="assets/logo.svg" width="96" alt="SundaLang logo"></p>
 
-# SundaLang: Loma Sukabumi, murni, lain Python
+# SundaLang
 
-[![SundaLang](https://img.shields.io/badge/bahasa-Sunda%20loma%20Sukabumi-green)](https://github.com/yiaw/SundaLang)
+A small programming language written in Sundanese, with its own lexer, parser, and interpreter in Node.js.
 
-Interpreter asli Basa Sunda, ditulis dina JavaScript (Node.js).
-Teu aya Python, teu aya transpiler. Cara gawéna: Lexer → Parser (AST) → Interpreter.
+[![Language: Sundanese (loma, Sukabumi)](https://img.shields.io/badge/language-Sundanese%20loma%20Sukabumi-green)](https://github.com/yiaw/SundaLang)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
+> Indonesian context: SundaLang uses *basa loma*, the everyday, familiar register of Sundanese as spoken in Sukabumi, West Java. Keywords are everyday words, not the formal *lemes* register. Older formal keywords still work as aliases.
+
+## Features
+
+- A real interpreter, not a transpiler: source code goes through a lexer, a parser that builds an AST, and a tree-walking interpreter.
+- Variables with `aya`, printing with `tempo`, input with `nanya`.
+- Conditionals with `mun` / `lain mun` / `lain`, loops with `salila` and `keur ... dina`, functions with `jieun` and `balik`.
+- Lists with indexing, and built-in functions: `nanya`, `panjang` (length), `tulisan` (to string), `wilangan` (to integer), `desimal` (to decimal), `daptar` (list), and `acak` (random).
+- Interactive REPL with the prompt `euy> `.
+- Eight runnable examples in `contoh/`, plus an automated test suite in `tes/`.
+
+## Installation
+
+Requires Node.js.
 
 ```bash
 git clone https://github.com/yiaw/SundaLang.git
 cd SundaLang
 ./install.sh
-sunda bahasa.snd
 ```
 
-Loma = basa akrab / sapopoé, dipaké ka babaturan sabaya, lain basa lemes.
-Kecap lila (`lamun`, `tinggalikeun`, `mimitian`, `rengse`) tetep jalan salaku alias.
+`install.sh` symlinks the `sunda` command into `/usr/local/bin`, so `sunda` works from any folder. The `sunda` file itself is a small bash wrapper around `node sunda.js "$@"`. If you prefer not to install, run `node sunda.js <file>` directly.
 
-## Jalankeun — `sunda x.snd`
-
-`x` téh ngaran file, e.g. `bahasa.snd`:
+## Usage
 
 ```bash
-sunda bahasa.snd
-sunda contoh/01-wilujeng.snd
-sunda            # REPL, promptna "euy> ", ketik 'beres' pikeun kaluar
+sunda bahasa.snd               # run the main example
+sunda contoh/01-wilujeng.snd   # run one of the examples
+sunda                          # start the REPL, type 'beres' to exit
 sunda --help
 ```
 
-File berekstensi `.snd` (file `.sunda` ogé bisa).
-
-Pasang sakali di komputer anyar:
-
-```bash
-./install.sh
-```
-
-`install.sh` nyieun symlink `/usr/local/bin/sunda` → `sunda` di folder ieu,
-sangkan `sunda` bisa dipaké ti folder mana waé. File `sunda` sorangan ukur
-wrapper bash: `node sunda.js "$@"`.
-
-## `bahasa.snd`
+Source files use the `.snd` extension (`.sunda` also works).
 
 ```sunda
 aya cireng = 2
@@ -48,11 +47,9 @@ aya baso = 3
 tempo cireng + baso
 ```
 
-Hasil: `5`
+Output: `5`
 
-## Sintaks loma Sukabumi
-
-Blok maké `mimiti` … `beres`:
+Blocks use `mimiti` ... `beres`:
 
 ```sunda
 aya nilai = 85
@@ -65,57 +62,66 @@ lain mimiti
   tempo "Kudu diajar deui, atuh"
 beres
 
-salila itung < 3 mimiti
-  tempo itung
-  itung = itung + 1
-beres
-
 jieun tambah(a, b) mimiti
   balik a + b
 beres
 ```
 
-## Kecap konci — loma Sukabumi
+## How it works
 
-| Loma (utama) | Hartina | Lemes / lila (alias) |
+Everything lives in `sunda.js` (about 560 lines):
+
+```text
+.snd source
+    |
+Lexer        tokens
+    |
+Parser       AST
+    |
+Interpreter  walks the AST, with scoped environments for functions
+```
+
+| File | Purpose |
+|---|---|
+| `sunda` | The `sunda x.snd` command (bash wrapper) |
+| `sunda.js` | Lexer, parser, and interpreter |
+| `install.sh` | Installs `sunda` into `/usr/local/bin` |
+| `bahasa.snd` | Main example |
+| `contoh/` | Eight examples, all in loma Sundanese, all tested |
+| `tes/` | Automated interpreter tests |
+
+### Keywords
+
+| Loma (primary) | Meaning | Formal / older alias |
 |---|---|---|
-| `tempo` | tempo / lihat, print | `tinggalikeun`, `tulis` |
-| `mun` | lamun / kalau | `lamun` |
-| `teu` | henteu / tidak | `henteu` |
-| `nanya` | tanya / input | `tanya` |
-| `mimiti` | mimitian / mulai | `mimitian` |
-| `beres` | rengse / selesai | `rengse` |
-| `lanjut` | lajeng / teruskeun | `lajeng` |
-| `jieun` | gawe / buat fungsi | `gawe` |
-| `euweuh` | kosong / teu aya | `kosong` |
-| `wilangan` | angka / bilangan | `angka` |
-| `aya` | ada | — |
-| `urang` | saya (loma) | — |
-| `maneh` | kamu (loma) | — |
+| `tempo` | print | `tinggalikeun`, `tulis` |
+| `mun` | if | `lamun` |
+| `teu` | not | `henteu` |
+| `nanya` | ask for input | `tanya` |
+| `mimiti` | begin block | `mimitian` |
+| `beres` | end block | `rengse` |
+| `lanjut` | continue | `lajeng` |
+| `jieun` | define function | `gawe` |
+| `euweuh` | empty / null | `kosong` |
+| `wilangan` | number | `angka` |
+| `aya` | declare variable | - |
+| `urang` | I (loma) | - |
+| `maneh` | you (loma) | - |
 
-## File
-
-- `sunda` — perintahna, `sunda x.snd`
-- `sunda.js` — interpreter murni loma Sukabumi
-- `install.sh` — pasang `sunda` ka `/usr/local/bin`
-- `bahasa.snd` — conto utama
-- `contoh/` — 8 conto `.snd`, kabéh dina loma Sukabumi, kabéh diuji jalan
-- `tes/` — tes otomatis interpreter
-
-## Tes
+## Tests
 
 ```bash
 node --test tes/sunda.test.js
 ```
 
-Tesna mariksa conto non-interaktif, kalkulator ti stdin, jeung paripolah
-`nanya` waktu input béak (EOF): program eureun kalawan pesen kasalahan,
-lain muter salamina.
+The tests run the non-interactive examples, a stdin calculator, and the behavior of `nanya` at end of input: the program stops with an error message instead of looping forever.
 
-## Batasan
+## Limitations
 
-- Interpreter leutik keur diajar jeung nyoba basa, lain keur aplikasi produksi.
-- Fiturna ngawengku variabel, `mun`, `salila`, `keur`, fungsi `jieun`/`balik`, daptar, jeung fungsi bawaan `nanya`, `panjang`, `tulisan`, `wilangan`, `desimal`, `daptar`, `acak`. Teu aya modul, file, atawa jaringan ti jero program `.snd`.
-- Butuh Node.js keur ngajalankeunana.
+- A small interpreter for learning and experimenting with language design, not for production applications.
+- No modules, file access, or networking from inside `.snd` programs. The legacy `pake` statement is accepted as a no-op so older files do not break.
+- Requires Node.js to run.
 
-Lisensi: MIT, tempo `LICENSE`.
+## License
+
+MIT. See [LICENSE](LICENSE).
